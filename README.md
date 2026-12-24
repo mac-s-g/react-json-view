@@ -107,7 +107,8 @@ Pass callback methods to `onEdit`, `onAdd` and `onDelete` props.  Your method wi
 The following object will be passed to your method:
 ```js
 {
-    updated_src: src, //new src value
+    existing_src: src, //source tree before the proposed change
+    updated_src: updated_src, //proposed source tree
     name: name, //new var name
     namespace: namespace, //list, namespace indicating var location
     new_value: new_value, //new variable value
@@ -115,7 +116,14 @@ The following object will be passed to your method:
 }
 ```
 
-Returning `false` from a callback method will prevent the src from being affected.
+Returning `false` from a callback method prevents the proposed change. For example, to reject an edit and keep the original value when the new value is an empty string:
+
+```jsx
+<ReactJson
+    src={data}
+    onEdit={({ new_value }) => new_value !== ''}
+/>
+```
 
 ### Contributing to the source code
 #### Run the Dev Server
